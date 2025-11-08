@@ -1,0 +1,160 @@
+/* 🌅 Global Style Enhancements */
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #355c7d, #6c5b7b, #c06c84);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    color: #725050;
+}
+
+/* 🌟 Logo Bar */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 25px;
+    gap: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(43, 39, 39, 0.08);
+    backdrop-filter: blur(10px) saturate(1.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+}
+
+.logo-container img {
+    max-height: 55px;
+    max-width: 160px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+    transition: transform 0.3s ease;
+}
+.logo-container img:hover {
+    transform: scale(1.1);
+}
+
+/* 🎭 Curtain Setup */
+#curtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: none;
+    z-index: 50;
+}
+
+.curtain-left,
+.curtain-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    transition: width 2.5s cubic-bezier(0.77, 0, 0.175, 1);
+    background: linear-gradient(to right, #3a0000, #700000);
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.6);
+}
+
+.curtain-left {
+    left: 0;
+    background: linear-gradient(to right, #4b0000, #7a0000);
+}
+.curtain-right {
+    right: 0;
+    background: linear-gradient(to left, #4b0000, #7a0000);
+}
+
+/* ✂️ Scissor Element */
+#scissor {
+    position: absolute;
+    font-size: 48px;
+    color: #ffd700;
+    transform: translate(-50%, -50%) rotate(180deg);
+    pointer-events: none;
+    z-index: 200;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* 🌈 Message Section */
+#message {
+    display: none;
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff; /* White text for better contrast */
+    text-align: center;
+    z-index: 150;
+    background: linear-gradient(135deg, #4caf50, #81c784); /* Changed to green gradient */
+    padding: 25px 50px;
+    border-radius: 20px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    box-shadow: 0 0 40px rgba(76, 175, 80, 0.5), 0 0 80px rgba(129, 199, 132, 0.3);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 40px rgba(255, 153, 172, 0.5), 0 0 80px rgba(255, 153, 172, 0.3);
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        box-shadow: 0 0 70px rgba(255, 153, 172, 0.8), 0 0 120px rgba(255, 153, 172, 0.5);
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+/* ⏰ Timer Section */
+#timer {
+    display: none;
+    position: absolute;
+    top: 90%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 150;
+    background: linear-gradient(135deg, #1e88e5, #64b5f6); /* Updated to blue gradient */
+    color: #00eaff;
+    padding: 35px 55px;
+    border-radius: 20px;
+    font-size: 52px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    box-shadow: 0 0 40px rgba(30, 136, 229, 0.5), 0 0 80px rgba(100, 181, 246, 0.3);
+    animation: floatPulse 4s ease-in-out infinite;
+}
+
+@keyframes floatPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -52%) scale(1.03);
+    }
+}
+
+/* 🎆 Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 120;
+}
+
+/* 🎬 Curtain Opening Animation */
+.open .curtain-left,
+.open .curtain-right {
+    animation: curtainSlide 2.5s ease-in-out forwards;
+}
+
+@keyframes curtainSlide {
+    0% { width: 50%; }
+    100% { width: 0; }
+}

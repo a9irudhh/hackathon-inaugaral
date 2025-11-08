@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Inauguration</title>
+
+    <!-- Fonts & Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Add some smooth intro fades */
+        body {
+            opacity: 0;
+            animation: fadeInBody 2s ease-in-out forwards;
+        }
+        @keyframes fadeInBody {
+            to { opacity: 1; }
+        }
+
+        /* Smooth fade for logos */
+        .logo-container img {
+            opacity: 0;
+            animation: fadeInLogo 1.5s ease-in-out forwards;
+        }
+        .logo-container img:nth-child(1) { animation-delay: 0.2s; }
+        .logo-container img:nth-child(2) { animation-delay: 0.4s; }
+        .logo-container img:nth-child(3) { animation-delay: 0.6s; }
+        .logo-container img:nth-child(4) { animation-delay: 0.8s; }
+        .logo-container img:nth-child(5) { animation-delay: 1.0s; }
+        .logo-container img:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes fadeInLogo {
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Add a gentle fade-in for the message and timer */
+        #message, #timer {
+            opacity: 0;
+            animation: fadeInContent 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeInContent {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔷 LOGO BAR -->
+    <header class="logo-container">
+        <img src="kletech-logo.png" alt="KLETECH University Logo">
+        <img src="gdg-logo.png" alt="Google Developer Group Logo">
+        <img src="hack-karnataka-logo.jpeg" alt="Hack Karnataka Logo">
+        <img src="devfolio-logo.png" alt="Devfolio Logo">
+        <img src="eth-india-logo.png" alt="ETH India Logo">
+        <img src="women-tech-logo.png" alt="Women Tech Logo">
+    </header>
+
+    <!-- 🎭 CURTAIN STAGE -->
+    <section id="curtain">
+        <div class="curtain-left"></div>
+        <div class="curtain-right"></div>
+        <div id="scissor">✂️</div>
+    </section>
+
+    <!-- 🎉 MAIN MESSAGE -->
+    <main>
+        <div id="message">
+            <h1>🚀 The Hackathon Has Begun!</h1>
+            <p>Let innovation, creativity, and collaboration begin!</p>
+        </div>
+
+        <div id="timer"></div>
+    </main>
+
+    <!-- 🎆 CONFETTI LAYER -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- 🎬 SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // 🌈 Smooth interactive curtain + confetti logic
+        const curtain = document.getElementById('curtain');
+        const scissor = document.getElementById('scissor');
+        const message = document.getElementById('message');
+        const timer = document.getElementById('timer');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confetti.create(confettiCanvas, { resize: true });
+
+        // Move scissor with cursor
+        document.addEventListener('mousemove', (e) => {
+            scissor.style.left = e.clientX + 'px';
+            scissor.style.top = e.clientY + 'px';
+        });
+
+        // Curtain open animation trigger
+        curtain.addEventListener('click', () => {
+            curtain.classList.add('open');
+            setTimeout(() => {
+                curtain.style.display = 'none';
+                message.style.display = 'block';
+                timer.style.display = 'block';
+                startConfetti();
+                startTimer(24, 0, 0); // Example: 24-hour countdown
+            }, 2500);
+        });
+
+        // 🎆 Confetti Animation
+        function startConfetti() {
+            const duration = 5 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confettiCtx({
+                    particleCount: 5,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        // ⏰ Timer Logic (Countdown)
+        function startTimer(hours, minutes, seconds) {
+            let totalSeconds = hours * 3600 + minutes * 60 + seconds;
+
+            const interval = setInterval(() => {
+                const hrs = Math.floor(totalSeconds / 3600);
+                const mins = Math.floor((totalSeconds % 3600) / 60);
+                const secs = totalSeconds % 60;
+
+                timer.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (totalSeconds <= 0) {
+                    clearInterval(interval);
+                    timer.textContent = "Time's Up!";
+                }
+
+                totalSeconds--;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
